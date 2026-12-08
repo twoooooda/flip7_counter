@@ -15,6 +15,8 @@ const start = byId("start-game");
 const finish = byId("finish-round");
 const undo = byId("undo");
 const roundHeading = byId("round-heading");
+const roundNumber = byId("round-number");
+const roundTransition = byId("round-transition");
 const resetDialog = byId("reset-dialog");
 const renameDialog = byId("rename-dialog");
 const winnerDialog = byId("winner-dialog");
@@ -27,6 +29,7 @@ let cards = [];
 let totals = [];
 let editingPlayer = null;
 let installPrompt = null;
+let roundTransitionTimer;
 
 const defaultName = (index) => `プレイヤー ${index + 1}`;
 const zeroes = () => Array(state.count).fill(0);
@@ -127,7 +130,9 @@ function render() {
   };
   undo.setAttribute("aria-label", undoLabels[lastAction] ?? "元に戻す");
   if (game) {
-    roundHeading.textContent = completed ? "ゲーム終了" : `ラウンド ${game.rounds.length + 1}`;
+    byId("round-label").textContent = completed ? "ゲーム終了" : "ラウンド";
+    roundNumber.textContent = completed ? "" : game.rounds.length + 1;
+    roundNumber.hidden = completed;
     byId("round-description").textContent = completed
       ? `確定 ${game.rounds.length}ラウンド ｜ ${state.count}人`
       : `${state.count}人でプレイ中`;
@@ -198,6 +203,19 @@ function updatePendingScore(index, points, historyEntry) {
   return true;
 }
 
+function hideRoundTransition() {
+  clearTimeout(roundTransitionTimer);
+  roundTransition.hidden = true;
+}
+
+function showRoundTransition(number) {
+  hideRoundTransition();
+  byId("round-transition-number").textContent = number;
+  void roundTransition.offsetWidth;
+  roundTransition.hidden = false;
+  roundTransitionTimer = setTimeout(hideRoundTransition, 1500);
+}
+
 function showWinners(highScore) {
   const winners = state.game.names.filter((_, index) => totals[index] === highScore);
   byId("winner-label").textContent = winners.length === 1 ? "勝者" : "同点首位";
@@ -229,6 +247,7 @@ function openRename(index) {
 }
 
 function showSetup() {
+  hideRoundTransition();
   state.game = null;
   save();
   render();
@@ -249,6 +268,7 @@ window.addEventListener("storage", (event) => {
   if (renameDialog.open) renameDialog.close();
   if (winnerDialog.open) winnerDialog.close();
   if (resetDialog.open) resetDialog.close();
+  hideRoundTransition();
   state = saved;
   render();
 });
@@ -279,9 +299,12 @@ finish.addEventListener("click", () => {
   save();
   const { completed, highScore } = render();
   if (completed) {
+    hideRoundTransition();
     showWinners(highScore);
   } else {
-    announce(`ラウンドを確定しました。ラウンド${game.rounds.length + 1}の得点を入力できます。`);
+    const nextRound = game.rounds.length + 1;
+    showRoundTransition(nextRound);
+    announce(`ラウンドを確定しました。ラウンド${nextRound}の得点を入力できます。`);
   }
 });
 
@@ -290,6 +313,7 @@ undo.addEventListener("click", () => {
   const entry = game.history.pop();
   if (!entry) return;
   if (entry.type === "round") {
+    hideRoundTransition();
     game.pending = game.rounds.pop();
     announce("ラウンド確定を元に戻しました");
   } else if (entry.type === "correction") {
@@ -345,7 +369,7 @@ if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
 }
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=7").catch((error) => {
+  navigator.serviceWorker.register("./sw.js?v=8").catch((error) => {
     console.warn("オフライン用ファイルを準備できませんでした。", error);
   });
 }

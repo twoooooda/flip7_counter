@@ -9,12 +9,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Flip 7">
   <title>Flip 7 スコアカウンター</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=7">
+  <link rel="manifest" href="./manifest.webmanifest?v=8">
   <link rel="icon" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="preload" href="./assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=7">
-  <script src="./app.js?v=7" defer></script>
+  <link rel="stylesheet" href="./style.css?v=8">
+  <script src="./app.js?v=8" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -74,12 +74,9 @@
     </section>
 
     <section class="game-panel panel" id="game-panel" aria-labelledby="round-heading" hidden>
-      <div class="panel-heading">
-        <span class="panel-icon flag-icon" aria-hidden="true"><i></i></span>
-        <div>
-          <h2 id="round-heading" tabindex="-1"></h2>
-          <p id="round-description"></p>
-        </div>
+      <div class="round-status">
+        <h2 class="round-heading" id="round-heading" tabindex="-1"><span id="round-label">ラウンド</span> <span class="round-number" id="round-number"></span></h2>
+        <p id="round-description"></p>
       </div>
       <div class="game-actions">
         <button class="outline-button" type="button" id="undo">
@@ -113,6 +110,13 @@
       </button>
     </div>
   </footer>
+
+  <div class="round-transition" id="round-transition" aria-hidden="true" hidden>
+    <div class="round-transition-card">
+      <span>ラウンド</span>
+      <strong id="round-transition-number"></strong>
+    </div>
+  </div>
 
   <template id="player-card">
     <article class="player-card">
