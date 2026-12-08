@@ -396,6 +396,9 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .player-card {
   --accent: #852d41;
   --tint: #f4e0e1;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
   background: var(--panel);
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
@@ -457,19 +460,22 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 }
 .score-line {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 5px;
   margin: 5px 0 12px;
 }
+.score-total { display: flex; align-items: baseline; gap: 5px; min-width: 0; max-width: 100%; }
 .score {
-  font: 800 62px/.89 var(--display);
+  --score-size: 62px;
+  font: 800 var(--score-size)/.89 var(--display);
   letter-spacing: -.03em;
   font-variant-numeric: tabular-nums;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.score-unit { color: var(--muted); font-size: 12px; }
+.score-unit { flex-shrink: 0; color: var(--muted); font-size: 12px; }
 .round-entry { align-self: center; margin-left: auto; text-align: right; min-width: 0; }
 .round-score { color: var(--accent); font: 750 11px/1.2 var(--body); overflow-wrap: anywhere; }
 .clear-score {
@@ -583,8 +589,18 @@ body:has(dialog[open]) { overflow: hidden; }
 .winner-close .close-button { color: #fff1d7; }
 .winner-kicker { color: var(--gold); font-weight: 800; font-size: 13px; letter-spacing: .15em; margin-bottom: 9px; }
 .winner-card h2 { line-height: 1.3; font-size: 26px; overflow-wrap: anywhere; }
-.winning-score { margin-top: 3px; margin-bottom: 20px; }
-.winning-score strong { font: 800 84px/.95 var(--display); }
+.winning-score { display: flex; align-items: baseline; justify-content: center; gap: 5px; container-type: inline-size; margin-top: 3px; margin-bottom: 20px; }
+.winning-score strong {
+  --score-size: 84px;
+  font: 800 var(--score-size)/.95 var(--display);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@supports (font-size: 1cqi) {
+  .score, .winning-score strong {
+    font-size: clamp(1rem, calc((100cqi - 1.3rem) * 1.75 / var(--score-length, 1)), var(--score-size));
+  }
+}
 .winner-card .primary-button { border-color: var(--gold); background: var(--gold); color: var(--wine-dark); }
 .confetti { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .confetti i {
@@ -653,7 +669,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .score-grid { gap: 9px; }
   .player-card { padding: 8px 8px 10px; }
   .player-top h3 { font-size: 12px; }
-  .score { font-size: 53px; }
+  .score-line { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; }
+  .score { --score-size: 53px; }
+  .round-entry { display: flex; align-items: center; align-self: end; gap: 2px; margin-left: 0; text-align: left; }
+  .clear-score { flex-shrink: 0; margin: 0 0 0 auto; }
   .score-actions { gap: 4px; margin-top: 10px; }
   .score-actions button { font-size: 20px; }
   .footer { margin-top: 21px; }

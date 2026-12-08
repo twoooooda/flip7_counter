@@ -103,6 +103,12 @@ function buildCards() {
   });
 }
 
+function renderScore(element, points) {
+  const score = points.toLocaleString("ja-JP");
+  element.textContent = score;
+  element.style.setProperty("--score-length", score.length);
+}
+
 function render() {
   const game = state.game;
   const committed = zeroes();
@@ -149,7 +155,7 @@ function render() {
     const winner = completed && committed[index] === highScore;
     view.name.textContent = name;
     view.name.title = name;
-    view.score.textContent = totals[index].toLocaleString("ja-JP");
+    renderScore(view.score, totals[index]);
     view.progress.style.width = `${Math.min(100, totals[index] / TARGET * 100)}%`;
     if (totals[index] < TARGET) view.card.classList.remove("threshold-flash");
     view.roundScore.textContent = winner ? "勝者" : active ? `今回 +${pending}` : "";
@@ -220,7 +226,7 @@ function showWinners(highScore) {
   const winners = state.game.names.filter((_, index) => totals[index] === highScore);
   byId("winner-label").textContent = winners.length === 1 ? "勝者" : "同点首位";
   byId("winner-title").textContent = winners.join("、");
-  byId("winner-score").textContent = highScore.toLocaleString("ja-JP");
+  renderScore(byId("winner-score"), highScore);
 
   const confetti = winnerDialog.querySelector(".confetti");
   confetti.replaceChildren();
@@ -369,7 +375,7 @@ if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
 }
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=8").catch((error) => {
+  navigator.serviceWorker.register("./sw.js?v=9").catch((error) => {
     console.warn("オフライン用ファイルを準備できませんでした。", error);
   });
 }
