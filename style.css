@@ -417,14 +417,16 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .player-card:nth-child(8) { --accent: #5f6737; --tint: #ecebd8; }
 .player-card.is-winner { box-shadow: 0 0 0 2px #b78233, 0 3px 12px #a16b2329; }
 .player-top {
-  height: 34px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: flow-root;
+  min-height: 44px;
 }
-.player-top h3 { min-width: 0; font-size: 13px; font-weight: 750; overflow-wrap: anywhere; line-height: 1.25; }
-.player-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.player-dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: var(--accent); }
+.player-top h3 {
+  padding-block: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
 .edit-player, .close-button {
   background: transparent;
   border: 0;
@@ -433,9 +435,10 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   color: var(--muted);
 }
 .edit-player {
-  min-width: 44px;
+  float: right;
+  width: 44px;
   height: 44px;
-  margin-inline: auto -9px;
+  margin-inline: 4px -6px;
   border-radius: 8px;
 }
 .icon-pencil::before {
@@ -665,7 +668,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .section-heading h2 { font-size: 20px; }
   .score-grid { gap: 9px; }
   .player-card { --score-size: 53px; padding: 8px 8px 10px; }
-  .player-top h3 { font-size: 12px; }
+  .player-top h3 { font-size: 18px; }
   .score-actions { gap: 4px; margin-top: 10px; }
   .score-actions button { font-size: 20px; }
   .footer { margin-top: 21px; }
@@ -677,7 +680,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .brand small { font-size: 10px; }
   .brand > span:nth-child(2) { gap: 6px; }
   .rules-trigger .icon { display: none; }
-  .edit-player { min-width: 36px; margin-right: -5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

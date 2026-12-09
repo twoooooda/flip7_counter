@@ -1,11 +1,11 @@
 "use strict";
 
 const CACHE_PREFIX = "flip7-static-";
-const CACHE = CACHE_PREFIX + "v10";
+const CACHE = CACHE_PREFIX + "v11";
 const ENTRY = new URL("./index.html", self.registration.scope);
-const SHELL = new URL("./index.html?v=10", self.registration.scope).href;
+const SHELL = new URL("./index.html?v=11", self.registration.scope).href;
 const ASSETS = [
-  SHELL, "./style.css?v=10", "./app.js?v=10", "./manifest.webmanifest?v=10",
+  SHELL, "./style.css?v=11", "./app.js?v=11", "./manifest.webmanifest?v=11",
   "./assets/barlow-condensed-800.woff2", "./assets/apple-touch-icon.png",
   "./assets/icon-192.png", "./assets/icon-512.png", "./assets/icon-maskable.png",
 ].map((path) => new URL(path, self.registration.scope).href);
