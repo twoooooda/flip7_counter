@@ -396,6 +396,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .player-card {
   --accent: #852d41;
   --tint: #f4e0e1;
+  --score-size: 62px;
   display: flex;
   flex-direction: column;
   container-type: inline-size;
@@ -459,16 +460,14 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   border-bottom: 1px solid;
 }
 .score-line {
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 5px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(var(--score-size), auto) 1fr;
   margin: 5px 0 12px;
 }
-.score-total { display: flex; align-items: baseline; gap: 5px; min-width: 0; max-width: 100%; }
+.score-total { display: flex; align-items: baseline; align-self: end; gap: 5px; min-width: 0; }
 .score {
-  --score-size: 62px;
   font: 800 var(--score-size)/.89 var(--display);
   letter-spacing: -.03em;
   font-variant-numeric: tabular-nums;
@@ -476,21 +475,19 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   overflow-wrap: anywhere;
 }
 .score-unit { flex-shrink: 0; color: var(--muted); font-size: 12px; }
-.round-entry { align-self: center; margin-left: auto; text-align: right; min-width: 0; }
+.round-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-self: end; gap: 4px; min-width: 0; }
 .round-score { color: var(--accent); font: 750 11px/1.2 var(--body); overflow-wrap: anywhere; }
 .clear-score {
   display: block;
   min-width: 44px;
   min-height: 44px;
   padding: 0 2px;
-  margin: -10px -2px -9px auto;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--accent);
   font-size: 11px;
   font-weight: 750;
-  text-align: right;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -598,7 +595,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @supports (font-size: 1cqi) {
   .score, .winning-score strong {
-    font-size: clamp(1rem, calc((100cqi - 1.3rem) * 1.75 / var(--score-length, 1)), var(--score-size));
+    font-size: clamp(1rem, calc((100cqi - 1.3rem) * 1.75 / max(3, var(--score-length, 1))), var(--score-size));
   }
 }
 .winner-card .primary-button { border-color: var(--gold); background: var(--gold); color: var(--wine-dark); }
@@ -667,12 +664,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .scoreboard { margin-top: 22px; }
   .section-heading h2 { font-size: 20px; }
   .score-grid { gap: 9px; }
-  .player-card { padding: 8px 8px 10px; }
+  .player-card { --score-size: 53px; padding: 8px 8px 10px; }
   .player-top h3 { font-size: 12px; }
-  .score-line { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; }
-  .score { --score-size: 53px; }
-  .round-entry { display: flex; align-items: center; align-self: end; gap: 2px; margin-left: 0; text-align: left; }
-  .clear-score { flex-shrink: 0; margin: 0 0 0 auto; }
   .score-actions { gap: 4px; margin-top: 10px; }
   .score-actions button { font-size: 20px; }
   .footer { margin-top: 21px; }
